@@ -1,9 +1,103 @@
-# Design Patterns
+# Design Patterns: Software-Architecture
+
+This file uses code from branch `Feature/BuilderPattern` of this repository.
+The generator scanned the code and found the examples below. Each example shows where, when, why, how, a test, the impact, and the pros and cons.
+All text uses ASD-STE100 Simplified Technical English.
+
+Code files scanned: 4. Languages: .cs (4).
+
+## Summary
+
+| Item | Found | Main file |
+|------|-------|-----------|
+| Builder | 1 | `Builder/Builder.cs` |
+
+## Found in this repository
+
+### Builder
+
+Found **1** time(s) in this branch.
+
+**Where (in this repo)**
+
+| File | Line | Class | Method |
+|------|------|-------|--------|
+| `Builder/Builder.cs` | 7 | `ReportBuilder` | `Run` |
+
+**Example from this repo**
+
+```csharp
+using Report;
+namespace Builder
+{
+    public abstract  class ReportBuilder
+    {
+        protected clsReport objReport;
+        public abstract void setReportType();
+        public abstract void setReportHeader();
+```
+
+**When:** Use it when an object has many optional parts.
+
+**Why:** Construction stays readable.
+
+**How:**
+
+1. Call setup methods one by one.
+2. Call `Build()` at the end.
+
+**Use case in this repo:** `ReportBuilder.Run` in `Builder/Builder.cs` uses this. The app is set up step by step.
+
+**Test example**
+
+```csharp
+[Fact]
+public void Run_Build_ReturnsObject()
+{
+    // Arrange: create ReportBuilder with test data. Adapt the arguments.
+    var sut = new ReportBuilder(/* test dependencies */);
+
+    // Act
+    var result = sut.Run(/* input */);
+
+    // Assert: Build returns a configured object.
+    Assert.NotNull(result);
+}
+```
+
+**Impact:** Clear setup code.
+
+| Pros | Cons |
+|------|------|
+| Readable setup | Extra class |
+
+## Not used yet in this repository
+
+| Item | Consider it when |
+|------|------------------|
+| Repository | Use it to hide data access behind an interface. |
+| Factory | Use it when the caller must not know which concrete class to create. |
+| Singleton (DI) | Use it when the app needs exactly one instance. |
+| Observer (events / INotifyPropertyChanged) | Use it when many parts must react to a change. |
+| Command (ICommand / RelayCommand) | Use it to bind a button to an action in MVVM. |
+| MVVM (ViewModels) | Use it for each MAUI, WPF, or Blazor screen with logic. |
+| Middleware (Chain of Responsibility) | Use it for steps that each request must pass (auth, logging, rate limit). |
+| Options pattern | Use it for typed settings. |
+| Strategy (one interface, many implementations) | Use it when the algorithm changes at runtime. |
+| Adapter / Wrapper | Use it to wrap a third-party API in your own interface. |
+| State machine (enum + switch) | Use it when behavior depends on the current state. |
+
+---
+
+## Reference (general rules)
+
+The rules below apply to all repositories.
+
 
 A design pattern is a tested solution to a common design problem.
 Use a pattern only when it solves a real problem in the code.
 
-## Creational patterns
+### Creational patterns
 
 | Pattern | Use it when | .NET example |
 |---------|-------------|--------------|
@@ -14,7 +108,7 @@ Use a pattern only when it solves a real problem in the code.
 
 NOTE: Use the DI container for singletons. Do not write a static `Instance` property.
 
-## Structural patterns
+### Structural patterns
 
 | Pattern | Use it when | Example |
 |---------|-------------|---------|
@@ -31,7 +125,7 @@ public sealed class CachedProductRepository(IProductRepository inner, IMemoryCac
 }
 ```
 
-## Behavioral patterns
+### Behavioral patterns
 
 | Pattern | Use it when | Example |
 |---------|-------------|---------|
@@ -43,7 +137,7 @@ public sealed class CachedProductRepository(IProductRepository inner, IMemoryCac
 | Chain of Responsibility | Many handlers can process a request. | ASP.NET Core middleware. |
 | Template Method | Steps are fixed but details change. | Base import class. |
 
-## Patterns for distributed systems
+### Patterns for distributed systems
 
 | Pattern | Purpose |
 |---------|---------|
@@ -55,9 +149,10 @@ public sealed class CachedProductRepository(IProductRepository inner, IMemoryCac
 | CQRS | Separates reads from writes. |
 | Idempotency key | Makes a repeated request safe. |
 
-## Anti-patterns to avoid
+### Anti-patterns to avoid
 
 1. God class: one class does too much.
 2. Service locator: classes get services from a static container.
 3. Magic numbers: numbers with no name.
 4. Deep inheritance: more than two levels.
+
