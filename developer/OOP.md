@@ -1,8 +1,100 @@
-# Object-Oriented Programming (OOP)
+# Object-Oriented Programming: Software-Architecture
+
+This file uses code from branch `Feature/Observer` of this repository.
+The generator scanned the code and found the examples below. Each example shows where, when, why, how, a test, the impact, and the pros and cons.
+All text uses ASD-STE100 Simplified Technical English.
+
+Code files scanned: 3. Languages: .cs (3).
+
+## Summary
+
+| Item | Found | Main file |
+|------|-------|-----------|
+| Abstraction (interfaces) | 1 | `Observers/ClsObServer.cs` |
+
+## Found in this repository
+
+### Abstraction (interfaces)
+
+Found **1** time(s) in this branch.
+
+**Where (in this repo)**
+
+| File | Line | Class | Method |
+|------|------|-------|--------|
+| `Observers/ClsObServer.cs` | 7 | `INotification` | `Run` |
+
+**Example from this repo**
+
+```csharp
+namespace Observers
+{
+    public interface INotification
+    {
+         void Notify();
+    }
+    public class clsEmailNotification : INotification
+```
+
+**When:** Use an interface for each service that has more than one implementation, or that you must fake in tests.
+
+**Why:** Callers depend on what a service does, not how.
+
+**How:**
+
+1. Define the interface with the minimum members.
+2. Implement it in a class.
+3. Register it in dependency injection.
+
+**Use case in this repo:** `INotification.Run` in `Observers/ClsObServer.cs` uses this. Other classes use this interface, not the concrete class.
+
+**Test example**
+
+```csharp
+[Fact]
+public void Run_FakeDependency_IsUsed()
+{
+    // Arrange: create INotification with test data. Adapt the arguments.
+    var sut = new INotification(/* test dependencies */);
+
+    // Act
+    var result = sut.Run(/* input */);
+
+    // Assert: the fake implementation is called.
+    Assert.NotNull(result);
+}
+```
+
+**Impact:** Easy tests and swaps.
+
+| Pros | Cons |
+|------|------|
+| Testable | One more file |
+| Loose coupling | Can be over-used |
+
+## Not used yet in this repository
+
+| Item | Consider it when |
+|------|------------------|
+| Encapsulation (private fields) | Use it for each field that holds state. |
+| Inheritance (base classes) | Use it only for a true 'is a' relation. |
+| Polymorphism (override) | Use it when each type must do a step its own way. |
+| Abstract classes | Use it when derived classes share code and must fill in some steps. |
+| Sealed classes | Use it for each class that is not designed for inheritance. |
+| Records (immutable data) | Use a record for data that does not change. |
+| Composition (constructor dependencies) | Use it to build a class from smaller services. |
+| Classes (JavaScript/TypeScript) | Use classes for objects with state and behavior. |
+
+---
+
+## Reference (general rules)
+
+The rules below apply to all repositories.
+
 
 This file gives the four OOP principles and how to use them in this code.
 
-## 1. Encapsulation
+### 1. Encapsulation
 
 Encapsulation keeps data and the methods that change it in one class.
 Other code changes the data only through these methods.
@@ -26,7 +118,7 @@ public sealed class Wallet
 }
 ```
 
-## 2. Abstraction
+### 2. Abstraction
 
 Abstraction shows what an object does. It hides how the object does it.
 
@@ -40,7 +132,7 @@ public interface IFileStore
 }
 ```
 
-## 3. Inheritance
+### 3. Inheritance
 
 Inheritance lets a class use the members of a base class.
 
@@ -49,7 +141,7 @@ Inheritance lets a class use the members of a base class.
 3. Use composition when you are not sure.
 4. Mark a class `sealed` if no class must inherit from it.
 
-## 4. Polymorphism
+### 4. Polymorphism
 
 Polymorphism lets one call do different things for different types.
 
@@ -59,7 +151,7 @@ public sealed class Circle(double r) : Shape { public override double Area() => 
 public sealed class Square(double s) : Shape { public override double Area() => s * s; }
 ```
 
-## Composition over inheritance
+### Composition over inheritance
 
 Composition puts one object inside another object.
 It is easier to change and to test than inheritance.
@@ -68,9 +160,10 @@ It is easier to change and to test than inheritance.
 public sealed class ReportService(IFileStore store, IPdfWriter writer) { }
 ```
 
-## Checklist
+### Checklist
 
 1. Each class has one clear responsibility.
 2. Fields are private.
 3. Callers use interfaces.
 4. The inheritance hierarchy has a maximum of two levels.
+
