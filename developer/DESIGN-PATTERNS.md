@@ -1,9 +1,103 @@
-# Design Patterns
+# Design Patterns: Software-Architecture
+
+This file uses code from branch `Feature/BridgePattern` of this repository.
+The generator scanned the code and found the examples below. Each example shows where, when, why, how, a test, the impact, and the pros and cons.
+All text uses ASD-STE100 Simplified Technical English.
+
+Code files scanned: 2. Languages: .cs (2).
+
+## Summary
+
+| Item | Found | Main file |
+|------|-------|-----------|
+| Strategy (one interface, many implementations) | 1 | `WindowsBridge/clsBridge.cs` |
+
+## Found in this repository
+
+### Strategy (one interface, many implementations)
+
+Found **1** time(s) in this branch.
+
+**Where (in this repo)**
+
+| File | Line | Class | Method |
+|------|------|-------|--------|
+| `WindowsBridge/clsBridge.cs` | 7 | `IEquipment` | `clsRefrigerator` |
+
+**Example from this repo**
+
+```csharp
+namespace WindowsBridge
+{
+    public interface IEquipment
+    {
+        void Start();
+        void Stop();
+    }
+```
+
+**When:** Use it when the algorithm changes at runtime.
+
+**Why:** Add a new behavior with a new class.
+
+**How:**
+
+1. Define the interface.
+2. Make one class for each behavior.
+3. Select the class at runtime or with DI.
+
+**Use case in this repo:** `IEquipment.clsRefrigerator` in `WindowsBridge/clsBridge.cs` uses this. The app swaps behaviors through this interface.
+
+**Test example**
+
+```csharp
+[Fact]
+public void clsRefrigerator_EachStrategy_GivesOwnResult()
+{
+    // Arrange: create IEquipment with test data. Adapt the arguments.
+    var sut = new IEquipment(/* test dependencies */);
+
+    // Act
+    var result = sut.clsRefrigerator(/* input */);
+
+    // Assert: each implementation gives its own result.
+    Assert.NotNull(result);
+}
+```
+
+**Impact:** Open/closed design.
+
+| Pros | Cons |
+|------|------|
+| Extensible | More classes |
+
+## Not used yet in this repository
+
+| Item | Consider it when |
+|------|------------------|
+| Repository | Use it to hide data access behind an interface. |
+| Factory | Use it when the caller must not know which concrete class to create. |
+| Singleton (DI) | Use it when the app needs exactly one instance. |
+| Observer (events / INotifyPropertyChanged) | Use it when many parts must react to a change. |
+| Command (ICommand / RelayCommand) | Use it to bind a button to an action in MVVM. |
+| MVVM (ViewModels) | Use it for each MAUI, WPF, or Blazor screen with logic. |
+| Middleware (Chain of Responsibility) | Use it for steps that each request must pass (auth, logging, rate limit). |
+| Builder | Use it when an object has many optional parts. |
+| Options pattern | Use it for typed settings. |
+| Adapter / Wrapper | Use it to wrap a third-party API in your own interface. |
+| State machine (enum + switch) | Use it when behavior depends on the current state. |
+
+---
+
+## Reference (general rules)
+
+The rules below apply to all repositories.
+
 
 A design pattern is a tested solution to a common design problem.
 Use a pattern only when it solves a real problem in the code.
 
-## Creational patterns
+### Creational patterns
 
 | Pattern | Use it when | .NET example |
 |---------|-------------|--------------|
@@ -14,7 +108,7 @@ Use a pattern only when it solves a real problem in the code.
 
 NOTE: Use the DI container for singletons. Do not write a static `Instance` property.
 
-## Structural patterns
+### Structural patterns
 
 | Pattern | Use it when | Example |
 |---------|-------------|---------|
@@ -31,7 +125,7 @@ public sealed class CachedProductRepository(IProductRepository inner, IMemoryCac
 }
 ```
 
-## Behavioral patterns
+### Behavioral patterns
 
 | Pattern | Use it when | Example |
 |---------|-------------|---------|
@@ -43,7 +137,7 @@ public sealed class CachedProductRepository(IProductRepository inner, IMemoryCac
 | Chain of Responsibility | Many handlers can process a request. | ASP.NET Core middleware. |
 | Template Method | Steps are fixed but details change. | Base import class. |
 
-## Patterns for distributed systems
+### Patterns for distributed systems
 
 | Pattern | Purpose |
 |---------|---------|
@@ -55,9 +149,10 @@ public sealed class CachedProductRepository(IProductRepository inner, IMemoryCac
 | CQRS | Separates reads from writes. |
 | Idempotency key | Makes a repeated request safe. |
 
-## Anti-patterns to avoid
+### Anti-patterns to avoid
 
 1. God class: one class does too much.
 2. Service locator: classes get services from a static container.
 3. Magic numbers: numbers with no name.
 4. Deep inheritance: more than two levels.
+
