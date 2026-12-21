@@ -1,9 +1,98 @@
-# Coding Standards
+# Coding Standards: Software-Architecture
+
+This file uses code from branch `Feature/Command` of this repository.
+The generator scanned the code and found the examples below. Each example shows where, when, why, how, a test, the impact, and the pros and cons.
+All text uses ASD-STE100 Simplified Technical English.
+
+Code files scanned: 4. Languages: .cs (4).
+
+## Project settings
+
+Projects with nullable reference types on: 0 of 1.
+
+## Findings in this repository
+
+| Check | Count | Example file |
+|-------|-------|--------------|
+| async void methods | 0 | - |
+| Blocking on tasks (.Result / .Wait()) | 0 | - |
+| Empty catch blocks | 0 | - |
+| Catch all exceptions | 0 | - |
+| TODO / FIXME / HACK comments | 0 | - |
+| Console.WriteLine in app code | 0 | - |
+| Private fields without _ prefix | 1 | `WindowsCommand/clsExecutionAction.cs` |
+| var (JavaScript) | 0 | - |
+
+**Largest files**
+
+| File | Lines |
+|------|-------|
+| `WindowsCommand/clsExecutionAction.cs` | 78 |
+| `WindowsCommand/frmCommand.cs` | 49 |
+| `WindowsCommand/Program.cs` | 20 |
+| `WindowsCommand/IExecute.cs` | 16 |
+
+### Private fields without _ prefix
+
+Found 1 time(s).
+
+| File | Line | Method |
+|------|------|--------|
+| `WindowsCommand/clsExecutionAction.cs` | 56 | `Run` |
+
+**Example from this repo**
+
+```csharp
+}
+class clsInvoker
+{
+    private ArrayList objArrayList = new ArrayList(); 
+    public clsInvoker()
+    {
+        objArrayList.Add(new clsExecuteExit());
+        objArrayList.Add(new clsExecuteFile());
+```
+
+**Rule:** Name private fields `_camelCase`.
+
+**Why:** One naming style makes code easy to read.
+
+**How to fix:** Rename with your IDE refactor tool.
+
+**Test example**
+
+```csharp
+[Fact]
+public void Run_DoesNotThrow()
+{
+    // Arrange: create clsInvoker with test data. Adapt the arguments.
+    var sut = new clsInvoker(/* test dependencies */);
+
+    // Act
+    var result = sut.Run(/* input */);
+
+    // Assert: the method completes without an unhandled exception.
+    Assert.NotNull(result);
+}
+```
+
+**Impact:** Fewer crashes and clearer code.
+
+| Pros of the fix | Cons of the fix |
+|------|------|
+| Safer, consistent code | Small refactor effort |
+
+---
+
+## Reference (general rules)
+
+The rules below apply to all repositories.
+
 
 These rules apply to all code in this repository.
 C# rules come first. JavaScript and TypeScript rules follow.
 
-## General rules
+### General rules
 
 1. Keep the code simple. Do not write 1000 lines when 100 lines do the task.
 2. Write one responsibility in one class.
@@ -13,7 +102,7 @@ C# rules come first. JavaScript and TypeScript rules follow.
 6. Use the standard library before you write new code.
 7. Use in-house or free code before paid or restricted packages.
 
-## C# naming
+### C# naming
 
 | Item | Style | Example |
 |------|-------|---------|
@@ -26,7 +115,7 @@ C# rules come first. JavaScript and TypeScript rules follow.
 | Private field | `_` + camelCase | `_logger` |
 | Constant | PascalCase | `MaxRetryCount` |
 
-## C# rules
+### C# rules
 
 1. Turn on nullable reference types (`<Nullable>enable</Nullable>`).
 2. Use `async` and `await` for all I/O. Do not use `.Result` or `.Wait()`.
@@ -39,14 +128,14 @@ C# rules come first. JavaScript and TypeScript rules follow.
 9. Validate all input at the boundary (API, UI, file).
 10. Write XML doc comments on public types and methods.
 
-## Error handling
+### Error handling
 
 1. Do not let the app crash. Add a global exception handler.
 2. Show a clear message to the user when an error occurs.
 3. Return `ProblemDetails` from APIs for errors.
 4. Use the Result pattern for expected failures. Use exceptions for unexpected failures.
 
-## JavaScript and TypeScript
+### JavaScript and TypeScript
 
 1. Use TypeScript with `strict` mode when possible.
 2. Use `const` by default. Use `let` only when the value changes.
@@ -54,7 +143,7 @@ C# rules come first. JavaScript and TypeScript rules follow.
 4. Use `async` and `await`. Do not chain long `.then()` calls.
 5. Use camelCase for variables and functions. Use PascalCase for components and classes.
 
-## UI rules
+### UI rules
 
 1. Make each screen fit phones, tablets, desktops, and screens up to 8K.
 2. Give each screen a Back button and a Home button.
@@ -63,9 +152,10 @@ C# rules come first. JavaScript and TypeScript rules follow.
 5. Show the hand cursor on each clickable item.
 6. Show a loader while a process runs. Remove the loader when the process stops.
 
-## Tests
+### Tests
 
 1. Write unit tests for business logic.
 2. Write tests that start the app and check that it does not crash.
 3. Name a test `Method_Condition_Result`. Example: `Save_EmptyName_ReturnsError`.
 4. Use the Arrange, Act, Assert layout.
+
